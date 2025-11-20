@@ -1,0 +1,41 @@
+{
+  "name": "NITAS-DI/PUC-Rio",
+  
+  "colors": {
+    "primary": {
+      "base": "#0891b2",
+      "light": "#cffafe",
+      "dark": "#0284c7"
+    },
+    "neutral": {
+      "light": "#f8fafc",
+      "medium": "#64748b"
+    },
+    "background": {
+      "main": "#fafbfc",
+      "surface": "#ffffff",
+      "accent": "#f0fdff"
+    },
+    "text": {
+      "primary": "#1a1d21",
+      "secondary": "#64748b"
+    },
+    "status": {
+      "error": "#ef4444"
+    }
+  },
+  
+  "usage": {
+    "primary-base": "Buttons, links, highlights",
+    "primary-light": "Hover states, backgrounds",
+    "primary-dark": "Charts, pressed states",
+    "neutral-light": "Inputs, muted areas",
+    "neutral-medium": "Secondary text",
+    "background-main": "Page background",
+    "background-surface": "Cards, modals",
+    "background-accent": "Subtle highlights",
+    "text-primary": "Headings, body text",
+    "text-secondary": "Captions, metadata",
+    "status-error": "Errors, destructive actions"
+  } 
+}

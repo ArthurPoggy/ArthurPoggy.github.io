@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EnQyMo | Monitoramento Inteligente de Qualidade do Ar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./design_system_NITAS/src/styles/tokens.css" />
+    <link rel="stylesheet" href="./design_system_NITAS/src/styles/base.css" />
+    <link rel="stylesheet" href="./design_system_NITAS/src/styles/components.css" />
+    <link rel="stylesheet" href="./styles/site.css" />
+  </head>
+  <body>
+    <header class="site-header" id="inicio">
+      <div class="container header__content">
+        <div class="brand">
+          <img
+            class="brand__logo"
+            src="./design_system_NITAS/branding/logos/nitas-logo-complete.png"
+            alt="Logotipo do NITAS"
+            width="160"
+            height="42"
+            loading="lazy"
+          />
+          <div>
+            <p class="brand__tagline">Environmental Quality Monitoring</p>
+            <span class="badge badge-secondary">Projeto EnQyMo</span>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="Navegação principal">
+          <a class="nav-link" href="#projeto">Projeto</a>
+          <a class="nav-link" href="#arquitetura">Arquitetura</a>
+          <a class="nav-link" href="#componentes">Componentes</a>
+          <a class="nav-link" href="#video">Vídeo</a>
+          <a class="nav-link" href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="projeto">
+        <div class="container hero__grid">
+          <div>
+            <span class="badge badge-primary">Alerta ocupacional com IA generativa</span>
+            <h1>
+              Saúde laboral guiada por sensores, beacons BLE e correlação entre poluentes e doenças.
+            </h1>
+            <p class="lead">
+              O EnQyMo monitora ambientes internos com dispositivos 3R, localiza trabalhadores por
+              beacons fotovoltaicos e utiliza o serviço GAILert para cruzar medições com literatura
+              científica. O resultado são alertas proativos para quem está exposto além do limite
+              seguro.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn-primary btn-lg" href="#video">Assistir demonstração</a>
+              <a class="btn btn-outline btn-lg" href="./docs/EnQyMo_paper_1.pdf">Ler o paper</a>
+            </div>
+            <dl class="hero__stats">
+              <div>
+                <dt>Fontes monitoradas</dt>
+                <dd>Temperatura, pressão, umidade, VOC, PM 1/2.5/4/10 e CO₂</dd>
+              </div>
+              <div>
+                <dt>Localização</dt>
+                <dd>Métricas de tempo-em-zona por meio de beacons BLE solares</dd>
+              </div>
+              <div>
+                <dt>Back-end</dt>
+                <dd>ContextNet Kafka Core (Gateway, GroupDefiner, PoA e MTD)</dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="hero__visual">
+            <img
+              src="./design_system_NITAS/branding/logos/nitas-logo.png"
+              alt="Logo icônico do NITAS utilizado no projeto EnQyMo"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="contexto">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Enquadramento</p>
+            <h2>Problema monitorado e contribuição principal</h2>
+            <p>
+              Ambientes industriais e laboratórios precisam saber quem ficou tempo demais em locais
+              com gases e partículas acima do aceitável. O EnQyMo cria um elo entre a rede de
+              sensores, a presença das pessoas e uma camada de IA explicável.
+            </p>
+          </div>
+          <div class="grid grid-3">
+            <article class="card card-hover">
+              <div class="card-header">
+                <p class="card-title">Main Problem</p>
+                <p class="card-description">
+                  Falta correlação automática entre concentração, tempo de permanência e histórico
+                  clínico, o que leva a alertas generalistas.
+                </p>
+              </div>
+              <div class="card-content">
+                <ul class="list">
+                  <li>Concentração depende da sala, da fonte emissora e da ventilação.</li>
+                  <li>Exposição segura varia de pessoa para pessoa.</li>
+                  <li>Sem contexto, é difícil priorizar manutenção ou evacuação.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="card card-hover">
+              <div class="card-header">
+                <p class="card-title">Main contribution</p>
+                <p class="card-description">
+                  Pipeline distribuído inspirado no RADAR-IoT, com borda móvel (M-Hub) e núcleo
+                  ContextNet sincronizando sensores, localização e alertas generativos.
+                </p>
+              </div>
+              <div class="card-content">
+                <ul class="list">
+                  <li>Edge cooperativo entre smartphones e sensores ESP32.</li>
+                  <li>Mapa simbólico por zonas + métricas de tempo-em-zona.</li>
+                  <li>LLM especializado transforma medições em avisos médicos.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="card card-hover">
+              <div class="card-header">
+                <p class="card-title">Contexto industrial</p>
+                <p class="card-description">
+                  Implementado com sensores 3R Brasil e beacons BLE com energia solar, reduzindo
+                  cabeamento e manutenção.
+                </p>
+              </div>
+              <div class="card-content">
+                <ul class="list">
+                  <li>ESP32 com Wi-Fi envia telemetria para o serviço GAILert.</li>
+                  <li>BLE dedicado evita sobrecarga do nó de IAQ.</li>
+                  <li>Dados são redundados em SD e no CKC.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="arquitetura">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Arquitetura sistêmica</p>
+            <h2>ContextNet Kafka Core coordena alertas e orquestração móvel</h2>
+            <p>
+              O CKC agrega milhares de M-Hubs via MR-UDP, distribui cargas com o PoA Manager e
+              mantém comunicação resiliente com os aplicativos que consomem dados ambientais.
+            </p>
+          </div>
+          <figure class="figure">
+            <img
+              src="./public/assets/paper/page07_img01.png"
+              alt="Diagrama do ContextNet Kafka Core conectado a M-Hubs e aplicações"
+              loading="lazy"
+            />
+            <figcaption>
+              Figura 1 - Arquitetura CKC apresentada no paper, com Gateway, GroupDefiner, PoA
+              Manager e Mobile Temporary Disconnect.
+            </figcaption>
+          </figure>
+          <div class="info-grid">
+            <div>
+              <h3>Fluxo</h3>
+              <p>
+                Smartphones se conectam ao Gateway via MR-UDP, publicam contexto (sala, RSSI,
+                tempo) e recebem comandos/alertas. Os microserviços CKC são clientes Kafka que
+                distribuem mensagens para aplicações como o GAILert.
+              </p>
+            </div>
+            <div>
+              <h3>Resiliência</h3>
+              <p>
+                O MTD retém mensagens enquanto o smartphone está offline, garantindo que a
+                notificação chegue quando o colaborador recuperar a conectividade.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="componentes">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Stack físico e lógico</p>
+            <h2>Componentes principais do EnQyMo</h2>
+          </div>
+          <div class="grid grid-2">
+            <article class="card card-hover">
+              <div class="card-header">
+                <p class="card-title">Air Quality Sensor 3R</p>
+                <p class="card-description">Nó IAQ baseado em ESP32 com conectividade Wi-Fi.</p>
+              </div>
+              <div class="card-content">
+                <ul class="list">
+                  <li>Sensores: temperatura, pressão, umidade, VOC, PM1/2.5/4/10 e CO₂ NDIR.</li>
+                  <li>Opera em 5V e pode ser alimentado por power bank ou células fotovoltaicas.</li>
+                  <li>Transmite medições ao GAILert e armazena cópia em SD.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="card card-hover">
+              <div class="card-header">
+                <p class="card-title">Beacons BLE fotovoltaicos</p>
+                <p class="card-description">Localização simbólica por zonas.</p>
+              </div>
+              <div class="card-content">
+                <ul class="list">
+                  <li>ESP32 alimentado por célula solar + CN3791 + bateria 18650.</li>
+                  <li>
+                    Ciclo programado: 60 s em deep sleep / 1 s anunciando ID e MAC com RSSI.
+                  </li>
+                  <li>Permite métricas de tempo-em-zona sem plantas baixas detalhadas.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="card card-hover">
+              <div class="card-header">
+                <p class="card-title">Flutter-ready Mobile Hub</p>
+                <p class="card-description">
+                  Plugin encapsula o código Kotlin do M-Hub para Android/iOS.
+                </p>
+              </div>
+              <div class="card-content">
+                <ul class="list">
+                  <li>Canais de Método acionam start/stop e atualização de contexto.</li>
+                  <li>
+                    Event Channels entregam telemetria em tempo real para a UI Flutter do
+                    trabalhador.
+                  </li>
+                  <li>
+                    Integra MrudpWLAN, BleWPAN e AsperCEP para filtragem e buffer local.
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="card card-hover">
+              <div class="card-header">
+                <p class="card-title">Aplicativo do trabalhador</p>
+                <p class="card-description">
+                  Interface que recebe alertas seletivos, confirma presença e notifica o CKC.
+                </p>
+              </div>
+              <div class="card-content">
+                <ul class="list">
+                  <li>Mostra exposição acumulada por sala e recomendações do GAILert.</li>
+                  <li>Confirma leitura mesmo com conectividade intermitente (apoio do MTD).</li>
+                  <li>Seção 4.2.5 do paper sinaliza evolução focada na rotina dos trabalhadores expostos.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="pipeline">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Fluxo operacional</p>
+            <h2>Do sensor ao alerta personalizado</h2>
+          </div>
+          <ol class="pipeline">
+            <li>
+              <strong>Coleta multimodal.</strong> O nó 3R registra gases e partículas e aplica
+              correções de temperatura/umidade antes do envio.
+            </li>
+            <li>
+              <strong>Localização simbólica.</strong> Smartphones leem RSSI dos beacons solares e
+              produzem contexto sala/zona recomendado pela pesquisa BLE 2025.
+            </li>
+            <li>
+              <strong>Ingestão distribuída.</strong> O M-Hub agrega sensores BLE/Wi-Fi, bufferiza via
+              AsperCEP e sobe pacotes para o CKC.
+            </li>
+            <li>
+              <strong>Interpretação com GAILert.</strong> O serviço consulta o modelo vetorial treinado
+              com artigos científicos e relaciona combinações de poluentes com doenças/alergias.
+            </li>
+            <li>
+              <strong>Definição de grupos.</strong> O GroupDefiner filtra apenas quem ultrapassou
+              limites (concentração × tempo), reduzindo alarmes falsos.
+            </li>
+            <li>
+              <strong>Notificação contextual.</strong> Alertas chegam ao app do trabalhador via
+              Mobile-Hub, com recomendações de permanência máxima e ações corretivas.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="gailert">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Serviço GAILert</p>
+            <h2>LLM para alertas explicáveis</h2>
+            <p>
+              Cada condição monitorada (particulados, gases, ruído, vibração) possui um pipeline que
+              lê novos artigos e atualiza o modelo vetorial. O GAILert gera alertas textuais e
+              estruturados que podem ser enviados automaticamente por app, e-mail ou automações
+              N8N.
+            </p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card card-hover">
+              <div class="card-header">
+                <p class="card-title">Entradas</p>
+                <p class="card-description">
+                  Telemetria do 3R IAQ + contexto CKC + bibliografia curada.
+                </p>
+              </div>
+              <div class="card-content">
+                <ul class="list">
+                  <li>Correções higroscópicas e sazonais como sugerido em Barkjohn/Mathieu.</li>
+                  <li>Dados históricos guardados no CKC para ajuste de tendência.</li>
+                  <li>LLM treinado com artigos de IAQ, BLE IPS e saúde ocupacional.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="card card-hover">
+              <div class="card-header">
+                <p class="card-title">Saídas</p>
+                <p class="card-description">Alertas e explicações orientados ao ocupante.</p>
+              </div>
+              <div class="card-content">
+                <ul class="list">
+                  <li>Resumo da condição crítica e do poluente responsável.</li>
+                  <li>Recomendação de ação (ventilar, evacuar, revezar equipe).</li>
+                  <li>
+                    Registro automático do tempo-exposto para auditorias de saúde ocupacional.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="galeria">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Galeria</p>
+            <h2>Diagramas e hardware apresentados no artigo</h2>
+          </div>
+          <div class="gallery">
+            <figure class="figure">
+              <img
+                src="./public/assets/paper/page07_img01.png"
+                alt="Arquitetura ContextNet do EnQyMo"
+                loading="lazy"
+              />
+              <figcaption>
+                Figura 1 - Arquitetura do ContextNet Kafka Core conectando M-Hubs, sensores e
+                aplicações.
+              </figcaption>
+            </figure>
+            <figure class="figure">
+              <img
+                src="./public/assets/paper/page08_img01.png"
+                alt="Dispositivo 3R Brasil usado para monitorar a qualidade do ar"
+                loading="lazy"
+              />
+              <figcaption>
+                Figura 2 - Dispositivo 3R Brasil para monitoramento de IAQ com ESP32, Wi-Fi e BLE.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="video">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Demonstração</p>
+            <h2>Assista ao funcionamento</h2>
+            <p>
+              Vídeo oficial disponibilizado pela equipe do projeto, hospedado no Google Drive.
+            </p>
+          </div>
+          <div class="video-wrapper">
+            <iframe
+              src="https://drive.google.com/file/d/1zkbS_jkIG1zM-KSd0-FQC_fNHRwQWDG1/preview"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+              title="Demonstração do EnQyMo"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="contato">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Próximos passos</p>
+            <h2>Roadmap e contribuições abertas</h2>
+          </div>
+          <div class="grid grid-2">
+            <div class="card card-hover">
+              <div class="card-header">
+                <p class="card-title">Trabalhos futuros</p>
+                <p class="card-description">
+                  O paper aponta expansão dos testes e documentação dos módulos restantes.
+                </p>
+              </div>
+              <div class="card-content">
+                <ul class="list">
+                  <li>Detalhar resultados das experiências iniciais com dados reais.</li>
+                  <li>
+                    Integrar o app do trabalhador com fluxos N8N e automações de segurança.
+                  </li>
+                  <li>
+                    Publicar kits de calibração (QA/QC) para facilitar adoção por outras plantas.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="card card-hover">
+              <div class="card-header">
+                <p class="card-title">Contato</p>
+                <p class="card-description">Use os canais do NITAS para colaborar.</p>
+              </div>
+              <div class="card-content">
+                <ul class="list">
+                  <li>E-mail institucional: contato@nitas.org (exemplo).</li>
+                  <li>
+                    Referência completa: <cite>EnQyMo Paper (Outubro/2025)</cite>. Disponível em
+                    PDF acima.
+                  </li>
+                  <li>Equipe: Luis Tavares, Marcello Nascif, Ricardo Leta, Lucas de Souza, Arthur Poggy, João e Kaylane Lima, Vitor Pinheiro, Markus Endler.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__grid">
+        <p>
+          © 2025 NITAS - Conteúdo baseado em "Labor Health Condition Monitoring and Alert
+          Generation using LLM-based Air Quality Classification".
+        </p>
+        <a class="btn btn-ghost btn-sm" href="./docs/EnQyMo_paper_1.pdf" download>
+          Baixar o PDF
+        </a>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const links = document.querySelectorAll('.site-nav .nav-link');
+        const setActive = target => {
+          links.forEach(link => link.classList.remove('nav-link-active'));
+          if (target) {
+            target.classList.add('nav-link-active');
+          }
+        };
+        links.forEach(link => {
+          link.addEventListener('click', () => setActive(link));
+        });
+        if (location.hash) {
+          const initial = Array.from(links).find(link => link.getAttribute('href') === location.hash);
+          setActive(initial || links[0]);
+        } else if (links.length) {
+          setActive(links[0]);
+        }
+      });
+    </script>
+  </body>
+</html>
